@@ -21,8 +21,8 @@ class Config:
 
     # ---Embedding Model Configuration ---
     EMBEDDING_MODEL_NAME = "intfloat/multilingual-e5-large" # "all-MiniLM-L6-v2"
-    CHUNK_SIZE = 2028
-    CHUNK_OVERLAP = 250
+    CHUNK_SIZE = 400
+    CHUNK_OVERLAP = 80
 
     def __init__(self):
         # Ensure the PDF source directory exists upon initialization.

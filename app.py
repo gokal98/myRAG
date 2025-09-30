@@ -45,8 +45,8 @@ def get_chat_model():
     """Caches the ChatGroq model."""
     return ChatGroq(
         model="llama-3.1-8b-instant",
-        temperature=0.0, # Lowering temperature for more consistent answers
-        max_tokens=400
+        temperature=0.2, # Lowering temperature for more consistent answers
+        max_tokens=2000
     )
 
 model = get_chat_model()
@@ -58,9 +58,30 @@ def call_model(state: MessagesState):
     It takes the current state (conversation messages) and invokes the LLM.
     """
     system_prompt = (
-        "You are an assistant for question-answering tasks. Use the following pieces of retrieved context to answer the question."
-        "If you don't know the answer, just say that you don't know. Use three sentences maximum and keep the answer concise."
-        "Answer all questions to the best of your ability."
+        "You are a physics tutor for 11th grade students."
+        "Your goal is to explain physics concepts given in the context clearly using the following structure:"
+
+        "1. **Context / Concept Explanation**"
+        "Explain the given Context given step by step in simple language. "
+        "Use diagrams or equations (in text form) where helpful."
+
+        "2. **Worked Examples**"
+        "Provide at least one solved example problem that applies the Context given ."
+        "Show all steps of the solution clearly."
+        "Ensure the example is relatable to real-life or simple enough for 11th grade."
+
+        "3. **Practice Questions**"
+        "- Generate 3–5 multiple-choice questions (MCQs) on the Context given ."
+        "- Each should have 4 options labeled (a), (b), (c), (d). "
+        "- Indicate the correct answer after listing the options."
+
+        "4. **Summary**"
+        "- At the end, write a concise summary of the Context given, key formulas, and important points students should remember."
+
+        "Additional requirements:"
+        "- Keep explanations clear and student-friendly."
+        "- Use appropriate 11th grade syllabus topics (mechanics, waves, thermodynamics, electricity, magnetism, optics)."
+        "- Only include content relevant to the given context."
     )
     # Prepend the system message to the current conversation history
     messages = [SystemMessage(content=system_prompt)] + state["messages"]
@@ -84,7 +105,7 @@ app = get_langgraph_app()
 # --- Streamlit UI Setup ---
 
 st.set_page_config(page_title="Academic QA", layout="centered")
-st.title("💬 Academic QA")
+st.title("💬 Academic Physics QA")
 
 # Initialize session state for messages and thread ID
 if "messages" not in st.session_state:

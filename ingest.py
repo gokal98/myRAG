@@ -1,8 +1,8 @@
 import os
 
-from langchain.document_loaders.generic import GenericLoader
-from langchain_community.document_loaders.parsers.audio import FasterWhisperParser
-from langchain.document_loaders.blob_loaders.youtube_audio import YoutubeAudioLoader
+#from langchain.document_loaders.generic import GenericLoader
+#from langchain_community.document_loaders.parsers.audio import FasterWhisperParser
+#from langchain.document_loaders.blob_loaders.youtube_audio import YoutubeAudioLoader
 
 from langchain.document_loaders import PyPDFLoader
 from langchain.text_splitter import RecursiveCharacterTextSplitter
@@ -11,7 +11,7 @@ from langchain.vectorstores import Chroma
 
 from config import config
 
-def load_youtube_content(url: str, save_dir: str):
+#def load_youtube_content(url: str, save_dir: str):
     """
     Loads audio from a YouTube URL, transcribes it using FasterWhisperParser,
     and returns the loaded documents.
@@ -23,18 +23,18 @@ def load_youtube_content(url: str, save_dir: str):
     Returns:
         list: A list of documents loaded from the YouTube content.
     """
-    print(f"Starting YouTube content loading from: {url}")
-    try:
-        loader = GenericLoader(
-            YoutubeAudioLoader([url], save_dir),
-            FasterWhisperParser()
-        )
-        youtube_docs = loader.load()
-        print(f"Successfully loaded {len(youtube_docs)} documents from YouTube.")
-        return youtube_docs
-    except Exception as e:
-        print(f"Error loading YouTube content from {url}: {e}")
-        return []
+    #print(f"Starting YouTube content loading from: {url}")
+    t#ry:
+        #loader = GenericLoader(
+       #     YoutubeAudioLoader([url], save_dir),
+        #    FasterWhisperParser()
+       #)
+       # youtube_docs = loader.load()
+       # print(f"Successfully loaded {len(youtube_docs)} documents from YouTube.")
+        #return youtube_docs
+    #except Exception as e:
+        #print(f"Error loading YouTube content from {url}: {e}")
+        #return []
 
 def load_pdf_content(pdf_directory: str):
     """
@@ -78,14 +78,15 @@ def ingest_all_documents(
     pdf_directory: str = "data",
     persist_directory: str = "docs/chroma"
 ):
+        #youtube_url (str): The URL of the YouTube video to ingest.
+        #youtube_save_dir (str): Directory to save YouTube audio files temporarily.
     """
     Orchestrates the loading of YouTube and PDF documents, combines them,
     splits them into chunks, generates embeddings, and creates/persists a
     Chroma vector database.
 
     Args:
-        youtube_url (str): The URL of the YouTube video to ingest.
-        youtube_save_dir (str): Directory to save YouTube audio files temporarily.
+
         pdf_directory (str): The directory containing PDF files to ingest.
                              Defaults to "data".
         persist_directory (str): The directory where the Chroma vector database
@@ -94,13 +95,14 @@ def ingest_all_documents(
     print("\n--- Starting overall document ingestion process ---")
 
     # 1. Load YouTube content
-    youtube_docs = load_youtube_content(youtube_url, youtube_save_dir)
+    #youtube_docs = load_youtube_content(youtube_url, youtube_save_dir)
 
     # 2. Load PDF content
     pdf_docs = load_pdf_content(pdf_directory)
 
     # Combine all loaded documents
-    combined_docs = youtube_docs + pdf_docs
+    #combined_docs = youtube_docs + pdf_docs
+    combined_docs =  pdf_docs
     if not combined_docs:
         print("No documents (PDF or YouTube) were loaded. Exiting ingestion.")
         return
@@ -143,8 +145,8 @@ def ingest_all_documents(
 if __name__ == "__main__":
     
     ingest_all_documents(
-        youtube_url=config.YOUTUBE_VIDEO_URL,
-        youtube_save_dir=config.YOUTUBE_AUDIO_SAVE_DIRECTORY,
+        # youtube_url=config.YOUTUBE_VIDEO_URL,
+        # youtube_save_dir=config.YOUTUBE_AUDIO_SAVE_DIRECTORY,
         pdf_directory=config.PDF_SOURCE_DIRECTORY,
         persist_directory=config.CHROMA_PERSIST_DIRECTORY
     )
